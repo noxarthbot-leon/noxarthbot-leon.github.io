@@ -1,59 +1,1750 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="noxarth-api" content="https://tscn1j3ix1.apps.bot-hosting.cloud"><meta name="theme-color" content="#09090b"><meta name="description" content="NØXARTH – das WhatsApp-Bot-Projekt. Entdecke die Community, Befehle und Informationen zum Bot.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="noxarth-api" content="https://tscn1j3ix1.apps.bot-hosting.cloud">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="NØXARTH – das WhatsApp-Bot-Projekt.">
 <title>NØXARTH — WhatsApp-Bot</title>
-<style>
-:root{color-scheme:dark;--bg:#09090b;--panel:#111115;--line:#26262e;--red:#ed3146;--ink:#f7f5f6;--muted:#a9a7b0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff7786;outline-offset:4px}header{position:sticky;top:0;z-index:5;background:#09090bee;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;letter-spacing:.13em;white-space:nowrap;display:flex;align-items:center;gap:10px}.mark{font-size:25px;line-height:1;color:var(--red)}nav{display:flex;gap:26px;font-size:14px;color:#c2bfc7;font-weight:650}nav a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:8px;font-weight:750;border:1px solid transparent;gap:8px;transition:background .2s,transform .2s;white-space:nowrap}.btn:hover{transform:translateY(-2px)}.primary{background:#d8233b;color:white;box-shadow:0 12px 35px #ae102436}.primary:hover{background:#ef354d}.secondary{border-color:#3c363d;background:#131116}.secondary:hover{background:#211b22}.nav .btn{min-height:38px;padding:8px 14px;font-size:14px}
-.wrap{max-width:1180px;margin:auto;padding:0 24px}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 42%,#520b1c66,transparent 58%),linear-gradient(120deg,#0b0a0c,#110a0e)}.hero:before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#79233740 1px,transparent 1px),linear-gradient(90deg,#79233740 1px,transparent 1px);background-size:55px 55px;mask-image:linear-gradient(90deg,transparent 10%,#000 85%);pointer-events:none}.hero-inner{min-height:615px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:64px;position:relative;padding-top:76px;padding-bottom:90px}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;color:#ff7786;text-transform:uppercase;display:flex;align-items:center;gap:11px}.eyebrow:before{content:"";width:28px;height:2px;background:var(--red)}h1{font-size:clamp(3.2rem,7.8vw,6.65rem);letter-spacing:-.08em;line-height:.98;margin:24px 0;white-space:nowrap;font-weight:950}h1 span{color:var(--red)}.hero h2{font-size:clamp(1.09rem,2.4vw,1.52rem);font-weight:650;letter-spacing:-.025em;margin:0 0 16px}.hero p{color:#b4aeb9;max-width:490px;font-size:1.06rem;margin:0 0 28px}.actions{display:flex;flex-wrap:wrap;gap:10px}.visual{position:relative;min-width:0}.halo{position:absolute;width:310px;height:310px;border:1px solid #c9203755;border-radius:50%;top:-85px;right:-20px;box-shadow:0 0 80px #d921332c,inset 0 0 80px #d921332c;pointer-events:none}.terminal{position:relative;z-index:1;border:1px solid #71313b;border-radius:15px;overflow:hidden;background:#0b0a0de8;box-shadow:0 32px 100px #000b;padding-bottom:24px;transform:rotate(-2deg)}.termbar{padding:14px 18px;background:#1a1117;border-bottom:1px solid #30232c;display:flex;align-items:center;justify-content:space-between;color:#c6a9b0;font-size:12px;font-weight:700;letter-spacing:.08em}.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;background:#78404b;border-radius:50%}.dots i:first-child{background:#ed3146}.term-body{padding:30px 26px 18px;font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c4b8c2}.term-brand{font-size:clamp(1.6rem,3vw,2.5rem);color:#f9495e;font-weight:900;letter-spacing:.09em;margin-bottom:16px}.term-body .dim{color:#9e929e}.output{padding:14px 16px;background:#ffffff06;border-left:2px solid var(--red);margin:18px 0}.prompt{color:#ff7182}.cursor{display:inline-block;width:8px;height:15px;background:#ed3146;vertical-align:middle;animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.snake{position:absolute;right:5px;bottom:-65px;font-size:120px;line-height:1;filter:grayscale(1) brightness(.6);opacity:.2;transform:rotate(-20deg);pointer-events:none}
-section{padding:75px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:29px}.section-title{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:12px 0 0}.section-head p{max-width:390px;color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:25px;transition:border-color .2s}.card:hover{border-color:#8e303e}.card-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:8px;background:#ed31461a;color:#ff6476;font-size:23px;margin-bottom:18px}.card h3{margin:0 0 8px;font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.96rem}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.search{background:#131317;border:1px solid #39343e;color:white;border-radius:8px;padding:12px 15px;flex:1;min-width:195px}.filter{color:#c3bec6;background:#131317;border:1px solid #39343e;border-radius:8px;padding:10px 15px;font-size:14px;min-height:45px}.filter.active{color:#ff8190;border-color:#b42b3e;background:#491522}.commands{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111115}.command{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;align-items:center;gap:18px;padding:19px 22px;border-bottom:1px solid var(--line)}.command:last-child{border-bottom:0}.command[hidden]{display:none}.command code{color:#ff7786;font-size:1rem;font-weight:700}.command p{margin:0;color:#b9b5bf;font-size:.95rem}.copy{padding:9px 13px;border:1px solid #35343c;background:#1a1a20;border-radius:7px;color:#ddd9e1;font-size:14px}.copy:hover{border-color:var(--red);color:white}.note{font-size:14px;color:var(--muted);margin:12px 0}.community{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;border:1px solid #73303c;border-radius:15px;padding:45px;background:radial-gradient(ellipse at 100% 100%,#56121f,transparent 75%),#171015}.community h2{font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 10px}.community p{margin:0;color:#bdb1b9}.community .actions{justify-content:flex-end}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);margin:8px 0 0}.faq a{color:#ff7786}footer{padding:30px 0;color:#a6a0ab;font-size:14px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.empty{padding:20px;color:var(--muted)}.empty[hidden]{display:none}
-@media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:44px;min-height:0;padding-top:60px;padding-bottom:70px}.visual{max-width:650px}.cards{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.community{grid-template-columns:1fr}.community .actions{justify-content:flex-start}.terminal{transform:none}.halo{right:10px}.nav nav{gap:15px}}@media(max-width:560px){.nav{padding:14px 18px}.nav nav{display:none}.wrap{padding-left:18px;padding-right:18px}.hero-inner{padding-top:48px;padding-bottom:60px}.hero h1{font-size:clamp(2.8rem,13.7vw,4.7rem)}.hero .btn{padding:11px 15px}.cards{grid-template-columns:1fr}.section{padding:50px 0}section{padding:54px 0}.command{grid-template-columns:1fr auto;gap:6px 12px;padding:14px}.command p{grid-row:2;grid-column:1/-1}.copy{grid-column:2;grid-row:1}.community{padding:25px}.term-body{padding:23px 15px 10px}.term-brand{font-size:1.75rem}.halo{width:220px;height:220px}.snake{display:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
-.account-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}.account-info h2{margin-bottom:20px}.account-info p{color:var(--muted)}.steps{display:grid;gap:15px;margin-top:24px}.step{display:flex;align-items:center;gap:14px;color:#d4ced7}.step strong{color:#ff7786;display:grid;place-items:center;flex:none;width:36px;height:36px;background:#401621;border:1px solid #783042;border-radius:8px}.account-panel{background:linear-gradient(145deg,#191219,#111115);border:1px solid #79303d;border-radius:15px;padding:27px;box-shadow:0 20px 70px #0005}.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid #393039;padding:5px;border-radius:10px;margin-bottom:20px}.account-tabs button{border:0;border-radius:6px;background:transparent;color:#aaa1ac;padding:10px;font-weight:700}.account-tabs button[aria-selected="true"]{background:#a91f35;color:#fff}.account-panel h3{margin:0 0 2px;font-size:1.55rem;letter-spacing:-.03em}.account-panel .sub{margin:0 0 15px;color:var(--muted);font-size:.94rem}.account-form{display:grid;gap:12px}.account-form[hidden],.profile-view[hidden],.account-tabs[hidden]{display:none}.account-form label{font-size:.91rem;font-weight:700;color:#e5dce3;display:grid;gap:5px}.account-form input{width:100%;border:1px solid #43363f;background:#0d0b10;color:white;padding:13px;border-radius:7px;min-height:44px}.account-form input::placeholder{color:#8e838f}.account-form button:disabled{opacity:.55;cursor:not-allowed;transform:none}.account-msg{font-size:.9rem;min-height:24px;margin:12px 0 0;color:#ff8b99}.account-state{margin:0 0 15px;padding:11px 12px;border:1px solid #75502b;border-radius:8px;background:#2c2118;color:#f5c27b;font-size:.88rem}.account-state.ready{background:#14271e;border-color:#28563c;color:#a6e2b9}.profile-head{display:flex;gap:15px;align-items:center;margin-bottom:23px}.profile-avatar{width:52px;height:52px;display:grid;place-items:center;font-size:1.45rem;border:1px solid #a13245;background:#461724;border-radius:12px}.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.profile-stats div{padding:14px;border:1px solid var(--line);border-radius:8px;background:#0d0b10}.profile-stats span{display:block;color:var(--muted);font-size:.85rem}.profile-stats strong{font-size:1.18rem;overflow-wrap:anywhere}.profile-view .actions{margin-top:15px}.account-panel .secondary{color:var(--ink)}@media(max-width:850px){.account-layout{grid-template-columns:1fr;gap:20px}}@media(max-width:560px){.account-panel{padding:19px}}
+<style>
+:root{
+    color-scheme:dark;
+    --bg:#09090b;
+    --panel:#111115;
+    --line:#26262e;
+    --red:#ed3146;
+    --ink:#f7f5f6;
+    --muted:#a9a7b0;
+}
+
+*{box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:95px;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+a:focus-visible,button:focus-visible,input:focus-visible{
+    outline:2px solid #ff7786;
+    outline-offset:4px;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:#09090bee;
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+}
+
+.nav{
+    max-width:1180px;
+    margin:auto;
+    padding:17px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    font-weight:950;
+    letter-spacing:.13em;
+    white-space:nowrap;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.mark{font-size:25px;line-height:1;color:var(--red)}
+
+nav{
+    display:flex;
+    gap:26px;
+    font-size:14px;
+    color:#c2bfc7;
+    font-weight:650;
+}
+
+nav a:hover{color:white}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:12px 24px;
+    border-radius:8px;
+    font-weight:750;
+    border:1px solid transparent;
+    gap:8px;
+    transition:background .2s,transform .2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.primary{
+    background:#d8233b;
+    color:white;
+    box-shadow:0 12px 35px #ae102436;
+}
+
+.primary:hover{background:#ef354d}
+
+.secondary{
+    border-color:#3c363d;
+    background:#131116;
+    color:white;
+}
+
+.secondary:hover{background:#211b22}
+
+.nav .btn{
+    min-height:38px;
+    padding:8px 14px;
+    font-size:14px;
+}
+
+.wrap{
+    max-width:1180px;
+    margin:auto;
+    padding:0 24px;
+}
+
+.hero{
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 80% 42%,#520b1c66,transparent 58%),
+        linear-gradient(120deg,#0b0a0c,#110a0e);
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.22;
+    background-image:
+        linear-gradient(#79233740 1px,transparent 1px),
+        linear-gradient(90deg,#79233740 1px,transparent 1px);
+    background-size:55px 55px;
+    mask-image:linear-gradient(90deg,transparent 10%,#000 85%);
+    pointer-events:none;
+}
+
+.hero-inner{
+    min-height:615px;
+    display:grid;
+    grid-template-columns:1.04fr .96fr;
+    align-items:center;
+    gap:64px;
+    position:relative;
+    padding-top:76px;
+    padding-bottom:90px;
+}
+
+.eyebrow{
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.16em;
+    color:#ff7786;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.eyebrow:before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--red);
+}
+
+h1{
+    font-size:clamp(3.2rem,7.8vw,6.65rem);
+    letter-spacing:-.08em;
+    line-height:.98;
+    margin:24px 0;
+    white-space:nowrap;
+    font-weight:950;
+}
+
+h1 span{color:var(--red)}
+
+.hero h2{
+    font-size:clamp(1.09rem,2.4vw,1.52rem);
+    font-weight:650;
+    letter-spacing:-.025em;
+    margin:0 0 16px;
+}
+
+.hero p{
+    color:#b4aeb9;
+    max-width:490px;
+    font-size:1.06rem;
+    margin:0 0 28px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.visual{position:relative;min-width:0}
+
+.halo{
+    position:absolute;
+    width:310px;
+    height:310px;
+    border:1px solid #c9203755;
+    border-radius:50%;
+    top:-85px;
+    right:-20px;
+    box-shadow:0 0 80px #d921332c,inset 0 0 80px #d921332c;
+    pointer-events:none;
+}
+
+.terminal{
+    position:relative;
+    z-index:1;
+    border:1px solid #71313b;
+    border-radius:15px;
+    overflow:hidden;
+    background:#0b0a0de8;
+    box-shadow:0 32px 100px #000b;
+    padding-bottom:24px;
+    transform:rotate(-2deg);
+}
+
+.termbar{
+    padding:14px 18px;
+    background:#1a1117;
+    border-bottom:1px solid #30232c;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#c6a9b0;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+}
+
+.dots{display:flex;gap:6px}
+
+.dots i{
+    width:9px;
+    height:9px;
+    background:#78404b;
+    border-radius:50%;
+}
+
+.dots i:first-child{background:#ed3146}
+
+.term-body{
+    padding:30px 26px 18px;
+    font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;
+    color:#c4b8c2;
+}
+
+.term-brand{
+    font-size:clamp(1.6rem,3vw,2.5rem);
+    color:#f9495e;
+    font-weight:900;
+    letter-spacing:.09em;
+    margin-bottom:16px;
+}
+
+.term-body .dim{color:#9e929e}
+
+.output{
+    padding:14px 16px;
+    background:#ffffff06;
+    border-left:2px solid var(--red);
+    margin:18px 0;
+}
+
+.prompt{color:#ff7182}
+
+.cursor{
+    display:inline-block;
+    width:8px;
+    height:15px;
+    background:#ed3146;
+    vertical-align:middle;
+    animation:blink 1.1s steps(2) infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+.snake{
+    position:absolute;
+    right:5px;
+    bottom:-65px;
+    font-size:120px;
+    line-height:1;
+    filter:grayscale(1) brightness(.6);
+    opacity:.2;
+    transform:rotate(-20deg);
+    pointer-events:none;
+}
+
+section{
+    padding:75px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    gap:28px;
+    align-items:end;
+    margin-bottom:29px;
+}
+
+.section-title{
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.1;
+    letter-spacing:-.045em;
+    margin:12px 0 0;
+}
+
+.section-head p{
+    max-width:390px;
+    color:var(--muted);
+    margin:0;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:25px;
+    transition:border-color .2s;
+}
+
+.card:hover{border-color:#8e303e}
+
+.card-icon{
+    display:inline-grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:8px;
+    background:#ed31461a;
+    color:#ff6476;
+    font-size:23px;
+    margin-bottom:18px;
+}
+
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+
+.toolbar{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.search{
+    background:#131317;
+    border:1px solid #39343e;
+    color:white;
+    border-radius:8px;
+    padding:12px 15px;
+    flex:1;
+    min-width:195px;
+}
+
+.filter{
+    color:#c3bec6;
+    background:#131317;
+    border:1px solid #39343e;
+    border-radius:8px;
+    padding:10px 15px;
+    font-size:14px;
+    min-height:45px;
+}
+
+.filter.active{
+    color:#ff8190;
+    border-color:#b42b3e;
+    background:#491522;
+}
+
+.commands{
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:#111115;
+}
+
+.command{
+    display:grid;
+    grid-template-columns:minmax(120px,1fr) 2fr auto;
+    align-items:center;
+    gap:18px;
+    padding:19px 22px;
+    border-bottom:1px solid var(--line);
+}
+
+.command:last-child{border-bottom:0}
+
+.command code{
+    color:#ff7786;
+    font-size:1rem;
+    font-weight:700;
+}
+
+.command p{margin:0;color:#b9b5bf;font-size:.95rem}
+
+.copy{
+    padding:9px 13px;
+    border:1px solid #35343c;
+    background:#1a1a20;
+    border-radius:7px;
+    color:#ddd9e1;
+    font-size:14px;
+}
+
+.copy:hover{border-color:var(--red);color:white}
+
+.note{font-size:14px;color:var(--muted);margin:12px 0}
+
+.community{
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
+    gap:34px;
+    align-items:center;
+    border:1px solid #73303c;
+    border-radius:15px;
+    padding:45px;
+    background:
+        radial-gradient(ellipse at 100% 100%,#56121f,transparent 75%),
+        #171015;
+}
+
+.community h2{
+    font-size:clamp(1.9rem,3vw,2.8rem);
+    line-height:1.15;
+    letter-spacing:-.04em;
+    margin:0 0 10px;
+}
+
+.community p{margin:0;color:#bdb1b9}
+.community .actions{justify-content:flex-end}
+
+.faq details{
+    border-bottom:1px solid var(--line);
+    padding:17px 0;
+}
+
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin:8px 0 0}
+.faq a{color:#ff7786}
+
+footer{padding:30px 0;color:#a6a0ab;font-size:14px}
+
+.foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.empty{padding:20px;color:var(--muted)}
+
+/* ACCOUNT SYSTEM */
+
+.account-layout{
+    display:grid;
+    grid-template-columns:1fr 1.15fr;
+    gap:40px;
+    align-items:start;
+}
+
+.account-info h2{margin-bottom:20px}
+.account-info p{color:var(--muted)}
+
+.steps{
+    display:grid;
+    gap:15px;
+    margin-top:24px;
+}
+
+.step{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    color:#d4ced7;
+}
+
+.step strong{
+    color:#ff7786;
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:36px;
+    height:36px;
+    background:#401621;
+    border:1px solid #783042;
+    border-radius:8px;
+}
+
+.account-panel{
+    background:linear-gradient(145deg,#191219,#111115);
+    border:1px solid #79303d;
+    border-radius:15px;
+    padding:27px;
+    box-shadow:0 20px 70px #0005;
+}
+
+.account-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    border:1px solid #393039;
+    padding:5px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.account-tabs button{
+    border:0;
+    border-radius:6px;
+    background:transparent;
+    color:#aaa1ac;
+    padding:10px;
+    font-weight:700;
+}
+
+.account-tabs button[aria-selected="true"]{
+    background:#a91f35;
+    color:#fff;
+}
+
+.account-panel h3{
+    margin:0 0 2px;
+    font-size:1.55rem;
+    letter-spacing:-.03em;
+}
+
+.account-panel .sub{
+    margin:0 0 15px;
+    color:var(--muted);
+    font-size:.94rem;
+}
+
+.account-form{
+    display:grid;
+    gap:12px;
+}
+
+.account-form label{
+    font-size:.91rem;
+    font-weight:700;
+    color:#e5dce3;
+    display:grid;
+    gap:5px;
+}
+
+.account-form input{
+    width:100%;
+    border:1px solid #43363f;
+    background:#0d0b10;
+    color:white;
+    padding:13px;
+    border-radius:7px;
+    min-height:44px;
+}
+
+.account-form input::placeholder{color:#8e838f}
+
+.account-form button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.account-msg{
+    font-size:.9rem;
+    min-height:24px;
+    margin:12px 0 0;
+    color:#ff8b99;
+}
+
+.account-state{
+    margin:0 0 15px;
+    padding:11px 12px;
+    border:1px solid #75502b;
+    border-radius:8px;
+    background:#2c2118;
+    color:#f5c27b;
+    font-size:.88rem;
+}
+
+.account-state.ready{
+    background:#14271e;
+    border-color:#28563c;
+    color:#a6e2b9;
+}
+
+.profile-head{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    margin-bottom:23px;
+}
+
+.profile-avatar{
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    font-size:1.45rem;
+    border:1px solid #a13245;
+    background:#461724;
+    border-radius:12px;
+}
+
+.profile-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.profile-stats div{
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#0d0b10;
+}
+
+.profile-stats span{
+    display:block;
+    color:var(--muted);
+    font-size:.85rem;
+}
+
+.profile-stats strong{
+    font-size:1.18rem;
+    overflow-wrap:anywhere;
+}
+
+.profile-view .actions{margin-top:15px}
+
+/* SMARTPHONE */
+
+@media(max-width:850px){
+    .hero-inner{
+        grid-template-columns:1fr;
+        gap:44px;
+        min-height:0;
+        padding-top:60px;
+        padding-bottom:70px;
+    }
+
+    .visual{max-width:650px}
+    .cards{grid-template-columns:1fr 1fr}
+
+    .section-head{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .community{grid-template-columns:1fr}
+    .community .actions{justify-content:flex-start}
+    .terminal{transform:none}
+    .halo{right:10px}
+    .nav nav{gap:15px}
+    .account-layout{grid-template-columns:1fr;gap:20px}
+}
+
+@media(max-width:560px){
+    .nav{padding:14px 18px}
+    .nav nav{display:none}
+    .wrap{padding-left:18px;padding-right:18px}
+    .hero-inner{padding-top:48px;padding-bottom:60px}
+    .hero h1{font-size:clamp(2.8rem,13.7vw,4.7rem)}
+    .hero .btn{padding:11px 15px}
+    .cards{grid-template-columns:1fr}
+    section{padding:54px 0}
+
+    .command{
+        grid-template-columns:1fr auto;
+        gap:6px 12px;
+        padding:14px;
+    }
+
+    .command p{grid-row:2;grid-column:1/-1}
+    .copy{grid-column:2;grid-row:1}
+    .community{padding:25px}
+    .term-body{padding:23px 15px 10px}
+    .term-brand{font-size:1.75rem}
+    .halo{width:220px;height:220px}
+    .snake{display:none}
+    .account-panel{padding:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation:none!important;
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><div class="nav"><a class="brand" href="#start" aria-label="NØXARTH Startseite"><span class="mark" aria-hidden="true">🐍</span> NØXARTH</a><nav aria-label="Hauptnavigation"><a href="#funktionen">Funktionen</a><a href="#befehle">Befehle</a><a href="#community">Community</a><a href="#account">Mein Konto</a></nav><a class="btn primary" href="#account">Anmelden</a></div></header>
+
+<header>
+    <div class="nav">
+
+        <a class="brand" href="#start">
+            <span class="mark">🐍</span>
+            NØXARTH
+        </a>
+
+        <nav>
+            <a href="#funktionen">Funktionen</a>
+            <a href="#befehle">Befehle</a>
+            <a href="#community">Community</a>
+            <a href="#account">Mein Konto</a>
+        </nav>
+
+        <a class="btn primary" href="#account">
+            Anmelden
+        </a>
+
+    </div>
+</header>
+
 <main id="start">
-<div class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">WhatsApp-Bot-Projekt</div><h1>N<span>Ø</span>XARTH</h1><h2>Deine Community. Deine Kontrolle.</h2><p>Entdecke NØXARTH – das Bot-Projekt für WhatsApp mit Gruppenverwaltung, eigenen Profilen und Community-Funktionen.</p><div class="actions"><a class="btn primary" href="#account">Mein Konto öffnen</a><a class="btn secondary" href="#community">Community ansehen</a></div></div><div class="visual"><div class="halo"></div><div class="terminal" aria-label="Beispiel für die Bot-Oberfläche"><div class="termbar"><span class="dots"><i></i><i></i><i></i></span><span>NØXARTH / BEISPIEL</span><span>CONSOLE</span></div><div class="term-body"><div class="term-brand">NØXARTH</div><div><span class="prompt">›</span> /me</div><div class="output">PROFIL<br><span class="dim">Benutzer · Rang · Übersicht</span></div><div><span class="prompt">›</span> /menu</div><div class="output">BEFEHLSÜBERSICHT<br><span class="dim">Account · Gruppe · Support</span></div><div><span class="prompt">›</span> <span class="cursor" aria-hidden="true"></span></div></div></div><span class="snake" aria-hidden="true">🐍</span></div></div></div>
 
-<section id="account"><div class="wrap account-layout"><div class="account-info"><div class="eyebrow">NØXARTH Account</div><h2 class="section-title">Dein Profil.<br>Dein Zugang.</h2><p>Verknüpfe deinen persönlichen NØXARTH-Account mit der Website. Anschließend meldest du dich mit deinem Web-Benutzernamen und Passwort an.</p><div class="steps"><div class="step"><strong>1</strong> Sende <code>/webcode</code> privat an den WhatsApp-Bot.</div><div class="step"><strong>2</strong> Gib deinen einmaligen Code ein.</div><div class="step"><strong>3</strong> Lege deinen Benutzernamen und ein eigenes Passwort fest.</div></div><p class="note">Gib den Anmeldecode und dein Passwort nur auf der offiziellen Website ein. Teile sie nie im Chat.</p></div>
-<div class="account-panel"><div class="account-state" id="account-status" role="status">Web-API noch nicht verbunden. Anmeldung wird erst nach der Einrichtung aktiviert.</div>
-<div class="account-tabs" id="account-tabs" role="tablist" aria-label="Konto"><button type="button" class="account-tab" role="tab" id="login-tab" aria-controls="login-form" aria-selected="true">Anmelden</button><button type="button" class="account-tab" role="tab" id="register-tab" aria-controls="register-form" aria-selected="false">Registrieren</button></div>
-<form id="login-form" class="account-form" aria-labelledby="login-tab"><h3>Willkommen zurück.</h3><p class="sub">Melde dich bei deinem NØXARTH-Konto an.</p><label>Benutzername<input name="username" autocomplete="username" placeholder="Dein Benutzername" minlength="3" maxlength="24" required></label><label>Passwort<input name="password" type="password" autocomplete="current-password" placeholder="Dein Passwort" minlength="1" maxlength="128" required></label><button class="btn primary" type="submit" disabled>Anmelden</button></form>
-<form id="register-form" class="account-form" aria-labelledby="register-tab" hidden><h3>Account verknüpfen.</h3><p class="sub">Der Code ist fünf Minuten gültig und nur einmal verwendbar.</p><label>WhatsApp-Anmeldecode<input name="code" autocomplete="one-time-code" placeholder="16-stelliger Webcode" pattern="[A-Fa-f0-9]{16}" maxlength="16" required></label><label>Benutzername<input name="username" autocomplete="username" placeholder="3–24 Zeichen" pattern="[A-Za-z0-9_.-]{3,24}" maxlength="24" required></label><label>Passwort<input name="password" type="password" autocomplete="new-password" placeholder="Mindestens 12 Zeichen" minlength="12" maxlength="128" required></label><label>Passwort wiederholen<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label><button class="btn primary" type="submit" disabled>Konto verknüpfen</button></form>
-<div class="profile-view" id="profile-view" hidden><div class="profile-head"><span class="profile-avatar" aria-hidden="true">🐍</span><div><h3 id="profile-name"></h3><p class="sub" id="profile-username"></p></div></div><div class="profile-stats"><div><span>Rang</span><strong id="profile-rank"></strong></div><div><span>Level</span><strong id="profile-level"></strong></div><div><span>XP</span><strong id="profile-xp"></strong></div><div><span>Mitglied seit</span><strong id="profile-since"></strong></div></div><div class="actions"><button type="button" class="btn secondary" id="profile-refresh">Aktualisieren</button><button type="button" class="btn primary" id="profile-logout">Abmelden</button></div></div><p id="account-message" class="account-msg" role="status" aria-live="polite"></p></div></div></section>
-<section id="funktionen"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Funktionen</div><h2 class="section-title">Mehr aus deiner Gruppe machen.</h2></div><p>Entdecke die Bereiche des NØXARTH-Projekts.</p></div><div class="cards"><article class="card"><span class="card-icon" aria-hidden="true">⌘</span><h3>Gruppenverwaltung</h3><p>Tools für die Organisation und Moderation von WhatsApp-Gruppen.</p></article><article class="card"><span class="card-icon" aria-hidden="true">◎</span><h3>Dein Profil</h3><p>Persönliche Bot-Übersicht mit Informationen zu deinem Account.</p></article><article class="card"><span class="card-icon" aria-hidden="true">◇</span><h3>Community</h3><p>Updates und Austausch rund um das Projekt über den offiziellen Kanal.</p></article></div></div></section>
-<section id="befehle"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Dokumentation</div><h2 class="section-title">Befehlsübersicht</h2></div><p>Suche nach einem Befehl und kopiere ihn für die Verwendung im Bot.</p></div><div class="toolbar"><input class="search" id="search" type="search" placeholder="Befehl suchen …" aria-label="Befehl suchen"><button class="filter active" data-filter="all" aria-pressed="true">Alle</button><button class="filter" data-filter="account" aria-pressed="false">Account</button><button class="filter" data-filter="group" aria-pressed="false">Gruppe</button><button class="filter" data-filter="info" aria-pressed="false">Info</button></div><div class="commands" id="commands">
-<div class="command" data-category="account"><code>/me</code><p>Öffnet deine Profilübersicht.</p><button class="copy" data-copy="/me">Kopieren</button></div>
-<div class="command" data-category="info"><code>/menu</code><p>Zeigt die verfügbaren Befehle an.</p><button class="copy" data-copy="/menu">Kopieren</button></div>
-<div class="command" data-category="account"><code>/afk</code><p>Setzt deinen Abwesenheitsstatus.</p><button class="copy" data-copy="/afk">Kopieren</button></div>
-<div class="command" data-category="group"><code>/tagall</code><p>Gruppenankündigungen für berechtigte Nutzer.</p><button class="copy" data-copy="/tagall">Kopieren</button></div>
-<div class="command" data-category="info"><code>/ping</code><p>Fragt die Reaktionszeit des Bots ab.</p><button class="copy" data-copy="/ping">Kopieren</button></div>
-<div class="empty" id="empty" hidden>Keine passenden Befehle gefunden.</div></div><p class="note">Beispielbefehle. Die tatsächliche Verfügbarkeit, der Prefix und die Berechtigungen hängen von der jeweiligen Bot-Version und Gruppe ab.</p><p id="feedback" aria-live="polite" class="note"></p></div></section>
-<section id="community"><div class="wrap"><div class="community"><div><h2>Werde Teil von NØXARTH.</h2><p>Erhalte Neuigkeiten und lerne das Projekt sowie seine Community kennen.</p></div><div class="actions"><a class="btn primary" href="https://chat.whatsapp.com/LHzGDsC2DRw0ClcPp2aOh2" target="_blank" rel="noopener noreferrer">WhatsApp-Gruppe</a><a class="btn secondary" href="https://whatsapp.com/channel/0029VbE66bzEAKWONLDZA03c" target="_blank" rel="noopener noreferrer">Zum Kanal</a></div></div></div></section>
-<section class="faq"><div class="wrap"><h2 class="section-title">Häufige Fragen</h2><details><summary>Wie finde ich die aktuellen Bot-Befehle?</summary><p>Öffne die Befehlsübersicht im Bot. Beachte den Prefix und deine Berechtigungen.</p></details><details><summary>Wo finde ich Updates?</summary><p>Neuigkeiten findest du im <a href="https://whatsapp.com/channel/0029VbE66bzEAKWONLDZA03c" target="_blank" rel="noopener noreferrer">WhatsApp-Kanal</a> des Projekts.</p></details><details><summary>Kann ich Fehler melden oder Vorschläge machen?</summary><p>Nutze die verfügbaren Supportmöglichkeiten in der NØXARTH-Community.</p></details></div></section>
-</main><footer><div class="wrap foot"><a class="brand" href="#start"><span class="mark" aria-hidden="true">🐍</span> NØXARTH</a><span>© 2027 NØXARTH · Unabhängiges Bot-Projekt</span><a href="#start">Nach oben</a></div></footer>
+<div class="hero">
+    <div class="wrap hero-inner">
+
+        <div>
+            <div class="eyebrow">
+                WhatsApp-Bot-Projekt
+            </div>
+
+            <h1>N<span>Ø</span>XARTH</h1>
+            <h2>Deine Community. Deine Kontrolle.</h2>
+
+            <p>
+                Entdecke NØXARTH – das Bot-Projekt
+                für WhatsApp mit Gruppenverwaltung,
+                eigenen Profilen und Community-Funktionen.
+            </p>
+
+            <div class="actions">
+                <a class="btn primary" href="#account">
+                    Mein Konto öffnen
+                </a>
+
+                <a class="btn secondary" href="#community">
+                    Community ansehen
+                </a>
+            </div>
+
+        </div>
+
+        <div class="visual">
+
+            <div class="halo"></div>
+
+            <div class="terminal">
+
+                <div class="termbar">
+                    <span class="dots">
+                        <i></i><i></i><i></i>
+                    </span>
+                    <span>NØXARTH / BEISPIEL</span>
+                    <span>CONSOLE</span>
+                </div>
+
+                <div class="term-body">
+
+                    <div class="term-brand">
+                        NØXARTH
+                    </div>
+
+                    <div>
+                        <span class="prompt">›</span> /me
+                    </div>
+
+                    <div class="output">
+                        PROFIL<br>
+                        <span class="dim">
+                            Benutzer · Rang · Übersicht
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="prompt">›</span> /menu
+                    </div>
+
+                    <div class="output">
+                        BEFEHLSÜBERSICHT<br>
+                        <span class="dim">
+                            Account · Gruppe · Support
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="prompt">›</span>
+                        <span class="cursor"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <span class="snake">🐍</span>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ACCOUNT -->
+
+<section id="account">
+
+    <div class="wrap account-layout">
+
+        <div class="account-info">
+
+            <div class="eyebrow">NØXARTH Account</div>
+
+            <h2 class="section-title">
+                Dein Profil.<br>
+                Dein Zugang.
+            </h2>
+
+            <p>
+                Verknüpfe deinen persönlichen NØXARTH-Account
+                mit der Website. Anschließend meldest du dich
+                mit deinem Benutzernamen und Passwort an.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <strong>1</strong>
+                    Sende /webcode privat an den WhatsApp-Bot.
+                </div>
+
+                <div class="step">
+                    <strong>2</strong>
+                    Gib deinen einmaligen Code ein.
+                </div>
+
+                <div class="step">
+                    <strong>3</strong>
+                    Lege deinen Benutzernamen und dein Passwort fest.
+                </div>
+
+            </div>
+
+            <p class="note">
+                Teile deinen Anmeldecode und dein Passwort
+                niemals mit anderen.
+            </p>
+
+        </div>
+
+        <div class="account-panel">
+
+            <div class="account-state" id="account-status" role="status">
+                API-Verbindung wird geprüft...
+            </div>
+
+            <div class="account-tabs" id="account-tabs" role="tablist">
+
+                <button
+                    type="button"
+                    id="login-tab"
+                    role="tab"
+                    aria-controls="login-form"
+                    aria-selected="true">
+                    Anmelden
+                </button>
+
+                <button
+                    type="button"
+                    id="register-tab"
+                    role="tab"
+                    aria-controls="register-form"
+                    aria-selected="false">
+                    Registrieren
+                </button>
+
+            </div>
+
+            <!-- LOGIN -->
+
+            <form id="login-form" class="account-form">
+
+                <h3>Willkommen zurück.</h3>
+
+                <p class="sub">
+                    Melde dich bei deinem NØXARTH-Konto an.
+                </p>
+
+                <label>
+                    Benutzername
+
+                    <input
+                        name="username"
+                        autocomplete="username"
+                        placeholder="Dein Benutzername"
+                        minlength="3"
+                        maxlength="24"
+                        required>
+                </label>
+
+                <label>
+                    Passwort
+
+                    <input
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Dein Passwort"
+                        maxlength="128"
+                        required>
+                </label>
+
+                <button class="btn primary" type="submit" disabled>
+                    Anmelden
+                </button>
+
+            </form>
+
+            <!-- REGISTER -->
+
+            <form id="register-form" class="account-form" hidden>
+
+                <h3>Account verknüpfen.</h3>
+
+                <p class="sub">
+                    Dein Code ist fünf Minuten gültig
+                    und nur einmal verwendbar.
+                </p>
+
+                <label>
+                    WhatsApp-Anmeldecode
+
+                    <input
+                        name="code"
+                        autocomplete="one-time-code"
+                        placeholder="16-stelliger Webcode"
+                        pattern="[A-Fa-f0-9]{16}"
+                        maxlength="16"
+                        required>
+                </label>
+
+                <label>
+                    Benutzername
+
+                    <input
+                        name="username"
+                        autocomplete="username"
+                        placeholder="3–24 Zeichen"
+                        pattern="[A-Za-z0-9_.-]{3,24}"
+                        maxlength="24"
+                        required>
+                </label>
+
+                <label>
+                    Passwort
+
+                    <input
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        placeholder="Mindestens 12 Zeichen"
+                        minlength="12"
+                        maxlength="128"
+                        required>
+                </label>
+
+                <label>
+                    Passwort wiederholen
+
+                    <input
+                        name="confirm"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="12"
+                        maxlength="128"
+                        required>
+                </label>
+
+                <button class="btn primary" type="submit" disabled>
+                    Konto verknüpfen
+                </button>
+
+            </form>
+
+            <!-- DASHBOARD -->
+
+            <div class="profile-view" id="profile-view" hidden>
+
+                <div class="profile-head">
+
+                    <span class="profile-avatar">🐍</span>
+
+                    <div>
+                        <h3 id="profile-name"></h3>
+                        <p class="sub" id="profile-username"></p>
+                    </div>
+
+                </div>
+
+                <div class="profile-stats">
+
+                    <div>
+                        <span>🎖️ Rang</span>
+                        <strong id="profile-rank"></strong>
+                    </div>
+
+                    <div>
+                        <span>⚡ Level</span>
+                        <strong id="profile-level"></strong>
+                    </div>
+
+                    <div>
+                        <span>✨ XP</span>
+                        <strong id="profile-xp"></strong>
+                    </div>
+
+                    <div>
+                        <span>📅 Mitglied seit</span>
+                        <strong id="profile-since"></strong>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="btn secondary"
+                        id="profile-refresh">
+                        Aktualisieren
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn primary"
+                        id="profile-logout">
+                        Abmelden
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p
+                id="account-message"
+                class="account-msg"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUNKTIONEN -->
+
+<section id="funktionen">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">Funktionen</div>
+                <h2 class="section-title">
+                    Mehr aus deiner Gruppe machen.
+                </h2>
+            </div>
+
+            <p>Entdecke die Bereiche des NØXARTH-Projekts.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <article class="card">
+                <span class="card-icon">⌘</span>
+                <h3>Gruppenverwaltung</h3>
+                <p>Tools für die Organisation und Moderation von WhatsApp-Gruppen.</p>
+            </article>
+
+            <article class="card">
+                <span class="card-icon">◎</span>
+                <h3>Dein Profil</h3>
+                <p>Persönliche Bot-Übersicht mit Informationen zu deinem Account.</p>
+            </article>
+
+            <article class="card">
+                <span class="card-icon">◇</span>
+                <h3>Community</h3>
+                <p>Updates und Austausch rund um das Projekt über den offiziellen Kanal.</p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMANDS -->
+
+<section id="befehle">
+
+    <div class="wrap">
+
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">Dokumentation</div>
+                <h2 class="section-title">Befehlsübersicht</h2>
+            </div>
+            <p>Suche nach einem Befehl und kopiere ihn für die Verwendung im Bot.</p>
+        </div>
+
+        <div class="toolbar">
+
+            <input
+                class="search"
+                id="search"
+                type="search"
+                placeholder="Befehl suchen..."
+                aria-label="Befehl suchen">
+
+            <button class="filter active" data-filter="all">
+                Alle
+            </button>
+
+            <button class="filter" data-filter="account">
+                Account
+            </button>
+
+            <button class="filter" data-filter="group">
+                Gruppe
+            </button>
+
+            <button class="filter" data-filter="info">
+                Info
+            </button>
+
+        </div>
+
+        <div class="commands" id="commands">
+
+            <div class="command" data-category="account">
+                <code>/webcode</code>
+                <p>Erstellt deinen einmaligen Website-Anmeldecode im Privatchat.</p>
+                <button class="copy" data-copy="/webcode">Kopieren</button>
+            </div>
+
+            <div class="command" data-category="account">
+                <code>/me</code>
+                <p>Öffnet deine Profilübersicht.</p>
+                <button class="copy" data-copy="/me">Kopieren</button>
+            </div>
+
+            <div class="command" data-category="info">
+                <code>/menu</code>
+                <p>Zeigt die verfügbaren Befehle an.</p>
+                <button class="copy" data-copy="/menu">Kopieren</button>
+            </div>
+
+            <div class="command" data-category="account">
+                <code>/afk</code>
+                <p>Setzt deinen Abwesenheitsstatus.</p>
+                <button class="copy" data-copy="/afk">Kopieren</button>
+            </div>
+
+            <div class="command" data-category="group">
+                <code>/tagall</code>
+                <p>Gruppenankündigungen für berechtigte Nutzer.</p>
+                <button class="copy" data-copy="/tagall">Kopieren</button>
+            </div>
+
+            <div class="command" data-category="info">
+                <code>/ping</code>
+                <p>Fragt die Reaktionszeit des Bots ab.</p>
+                <button class="copy" data-copy="/ping">Kopieren</button>
+            </div>
+
+            <div class="empty" id="empty" hidden>
+                Keine passenden Befehle gefunden.
+            </div>
+
+        </div>
+
+        <p class="note">
+            Die Verfügbarkeit der Befehle hängt von der Bot-Version,
+            dem Prefix und deinen Berechtigungen ab.
+        </p>
+
+        <p id="feedback" aria-live="polite" class="note"></p>
+
+    </div>
+
+</section>
+
+<!-- COMMUNITY -->
+
+<section id="community">
+
+    <div class="wrap">
+
+        <div class="community">
+
+            <div>
+                <h2>Werde Teil von NØXARTH.</h2>
+                <p>Erhalte Neuigkeiten und lerne die Community kennen.</p>
+            </div>
+
+            <div class="actions">
+
+                <a
+                    class="btn primary"
+                    href="https://chat.whatsapp.com/LHzGDsC2DRw0ClcPp2aOh2"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    WhatsApp-Gruppe
+                </a>
+
+                <a
+                    class="btn secondary"
+                    href="https://whatsapp.com/channel/0029VbE66bzEAKWONLDZA03c"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Zum Kanal
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="faq">
+
+    <div class="wrap">
+
+        <h2 class="section-title">Häufige Fragen</h2>
+
+        <details>
+            <summary>Wie finde ich die aktuellen Bot-Befehle?</summary>
+            <p>Öffne die Befehlsübersicht im Bot. Beachte den Prefix und deine Berechtigungen.</p>
+        </details>
+
+        <details>
+            <summary>Wo finde ich Updates?</summary>
+            <p>Neuigkeiten findest du im offiziellen WhatsApp-Kanal des Projekts.</p>
+        </details>
+
+        <details>
+            <summary>Kann ich Fehler melden oder Vorschläge machen?</summary>
+            <p>Nutze die verfügbaren Supportmöglichkeiten in der NØXARTH-Community.</p>
+        </details>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="wrap foot">
+
+        <a class="brand" href="#start">
+            <span class="mark">🐍</span>
+            NØXARTH
+        </a>
+
+        <span>© 2027 NØXARTH · Unabhängiges Bot-Projekt</span>
+
+        <a href="#start">Nach oben</a>
+
+    </div>
+
+</footer>
+
 <script>
-const search=document.querySelector('#search'),filters=[...document.querySelectorAll('.filter')],commands=[...document.querySelectorAll('.command')],empty=document.querySelector('#empty'),feedback=document.querySelector('#feedback');let category='all';
-function render(){const q=search.value.trim().toLocaleLowerCase('de');let count=0;commands.forEach(row=>{const shown=(category==='all'||category===row.dataset.category)&&row.textContent.toLocaleLowerCase('de').includes(q);row.hidden=!shown;if(shown)count++});empty.hidden=count!==0;}
-search.addEventListener('input',render);filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.filter;filters.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render()}));
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert!';feedback.textContent=b.dataset.copy+' wurde kopiert.';setTimeout(()=>{b.textContent='Kopieren'},1600)}catch{feedback.textContent='Bitte markiere und kopiere den Befehl manuell: '+b.dataset.copy}}));
+"use strict";
 
-const accountStatus=document.querySelector('#account-status'),accountMessage=document.querySelector('#account-message'),loginForm=document.querySelector('#login-form'),registerForm=document.querySelector('#register-form'),accountTabs=document.querySelector('#account-tabs'),profileView=document.querySelector('#profile-view'),loginTab=document.querySelector('#login-tab'),registerTab=document.querySelector('#register-tab');
-let apiBase=null,sessionToken=null,accountReady=false;
-function tabMode(mode){const login=mode==='login';loginForm.hidden=!login;registerForm.hidden=login;loginTab.setAttribute('aria-selected',String(login));registerTab.setAttribute('aria-selected',String(!login));accountMessage.textContent='';}
-loginTab.addEventListener('click',()=>tabMode('login'));registerTab.addEventListener('click',()=>tabMode('register'));
-function ready(on){accountReady=on;accountStatus.textContent=on?'Web-API verbunden':'Web-API noch nicht verbunden. Anmeldung wird erst nach der Einrichtung aktiviert.';accountStatus.classList.toggle('ready',on);[loginForm,registerForm].forEach(f=>{f.querySelector('button').disabled=!on;[...f.querySelectorAll('input')].forEach(i=>i.disabled=!on)})}
-async function requestApi(route,method='GET',body){if(!apiBase)throw new Error('Die Web-API ist noch nicht eingerichtet.');const headers={Accept:'application/json'};if(body)headers['Content-Type']='application/json';if(sessionToken)headers.Authorization='Bearer '+sessionToken;const r=await fetch(apiBase+'/v1/'+route,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});const result=await r.json();if(!r.ok)throw new Error(result.error||'Anfrage fehlgeschlagen.');return result;}
-async function connectAccount(){ready(false);const cfg=document.querySelector('meta[name="noxarth-api"]').content.trim();if(!cfg)return;try{const u=new URL(cfg);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw Error('Ungültige API-Adresse.');apiBase=u.origin;const result=await requestApi('health');if(result.service!=='noxarth-account-v1')throw Error('Unbekannter Dienst.');ready(true)}catch{apiBase=null;ready(false)}}
-function showProfile(p){accountTabs.hidden=true;loginForm.hidden=true;registerForm.hidden=true;profileView.hidden=false;[['name','name'],['username','username'],['rank','rank'],['level','level'],['xp','xp'],['since','registeredAt']].forEach(([id,key])=>{document.querySelector('#profile-'+id).textContent=p[key]??'–'});accountMessage.textContent='Dein persönliches Profil ist geladen.';}
-function showLogin(){sessionToken=null;profileView.hidden=true;accountTabs.hidden=false;loginForm.reset();registerForm.reset();tabMode('login');}
-[loginForm,registerForm].forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();if(!accountReady||sessionToken)return;const data=Object.fromEntries(new FormData(form));if(form===registerForm&&data.password!==data.confirm){accountMessage.textContent='Die Passwörter stimmen nicht überein.';return;}delete data.confirm;const btn=form.querySelector('button');btn.disabled=true;accountMessage.textContent='Bitte warten …';try{const result=await requestApi(form===loginForm?'login':'register','POST',data);if(typeof result.token!=='string')throw new Error('Ungültige Serverantwort.');sessionToken=result.token;form.reset();showProfile(await requestApi('profile'));}catch(err){sessionToken=null;accountMessage.textContent=err.message||'Verbindung fehlgeschlagen.';}finally{btn.disabled=!accountReady;}}));
-document.querySelector('#profile-refresh').addEventListener('click',async()=>{try{showProfile(await requestApi('profile'))}catch(e){showLogin();accountMessage.textContent='Bitte melde dich erneut an.'}});
-document.querySelector('#profile-logout').addEventListener('click',async()=>{try{await requestApi('logout','POST',{})}catch{accountMessage.textContent='Serverabmeldung nicht bestätigt.'}finally{showLogin();accountMessage.textContent='Du bist lokal abgemeldet.'}});
+/* BEFEHLSSUCHE */
+
+const search = document.querySelector("#search");
+const filters = [...document.querySelectorAll(".filter")];
+const commands = [...document.querySelectorAll(".command")];
+const empty = document.querySelector("#empty");
+const feedback = document.querySelector("#feedback");
+
+let category = "all";
+
+function renderCommands() {
+
+    const q = search.value.trim().toLocaleLowerCase("de");
+
+    let count = 0;
+
+    commands.forEach(row => {
+
+        const shown =
+            (category === "all" ||
+             category === row.dataset.category) &&
+            row.textContent.toLocaleLowerCase("de").includes(q);
+
+        row.hidden = !shown;
+
+        if (shown) count++;
+
+    });
+
+    empty.hidden = count !== 0;
+}
+
+search.addEventListener("input", renderCommands);
+
+filters.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        category = button.dataset.filter;
+
+        filters.forEach(item => {
+
+            item.classList.toggle("active", item === button);
+
+            item.setAttribute(
+                "aria-pressed",
+                String(item === button)
+            );
+
+        });
+
+        renderCommands();
+
+    });
+
+});
+
+document.querySelectorAll(".copy").forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+        try {
+
+            await navigator.clipboard.writeText(button.dataset.copy);
+
+            button.textContent = "Kopiert!";
+
+            feedback.textContent =
+                button.dataset.copy + " wurde kopiert.";
+
+            setTimeout(() => {
+                button.textContent = "Kopieren";
+            }, 1600);
+
+        } catch {
+
+            feedback.textContent =
+                "Bitte manuell kopieren: " + button.dataset.copy;
+
+        }
+
+    });
+
+});
+
+/* NØXARTH WEB AUTH */
+
+const accountStatus = document.querySelector("#account-status");
+const accountMessage = document.querySelector("#account-message");
+const loginForm = document.querySelector("#login-form");
+const registerForm = document.querySelector("#register-form");
+const accountTabs = document.querySelector("#account-tabs");
+const profileView = document.querySelector("#profile-view");
+const loginTab = document.querySelector("#login-tab");
+const registerTab = document.querySelector("#register-tab");
+
+let apiBase = null;
+let sessionToken = null;
+let accountReady = false;
+
+/* TABS */
+
+function tabMode(mode) {
+
+    const login = mode === "login";
+
+    loginForm.hidden = !login;
+    registerForm.hidden = login;
+
+    loginTab.setAttribute("aria-selected", String(login));
+
+    registerTab.setAttribute("aria-selected", String(!login));
+
+    accountMessage.textContent = "";
+
+}
+
+loginTab.addEventListener("click", () => tabMode("login"));
+
+registerTab.addEventListener("click", () => tabMode("register"));
+
+/* API STATUS */
+
+function ready(on, message) {
+
+    accountReady = on;
+
+    accountStatus.textContent = on
+        ? "🟢 Web-API verbunden"
+        : message || "🔴 Web-API nicht erreichbar.";
+
+    accountStatus.classList.toggle("ready", on);
+
+    [loginForm, registerForm].forEach(form => {
+
+        form.querySelector("button").disabled = !on;
+
+        [...form.querySelectorAll("input")].forEach(input => {
+            input.disabled = !on;
+        });
+
+    });
+
+}
+
+/* API REQUEST */
+
+async function requestApi(route, method = "GET", body) {
+
+    if (!apiBase) {
+
+        throw new Error(
+            "Die Web-API ist noch nicht eingerichtet."
+        );
+
+    }
+
+    const headers = {
+        Accept: "application/json"
+    };
+
+    if (body) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (sessionToken) {
+        headers.Authorization = "Bearer " + sessionToken;
+    }
+
+    const response = await fetch(
+        apiBase + "/v1/" + route,
+        {
+            method,
+            headers,
+            body: body ? JSON.stringify(body) : undefined,
+            credentials: "omit",
+            cache: "no-store",
+            redirect: "error",
+            signal: AbortSignal.timeout(12000)
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(
+            result.error || "Anfrage fehlgeschlagen."
+        );
+
+    }
+
+    return result;
+
+}
+
+/* VERBINDUNG PRÜFEN */
+
+async function connectAccount() {
+
+    ready(false, "API-Verbindung wird geprüft...");
+
+    const config =
+        document.querySelector('meta[name="noxarth-api"]')
+            .content.trim();
+
+    if (!config) {
+
+        ready(false, "Keine API-Adresse konfiguriert.");
+
+        return;
+
+    }
+
+    try {
+
+        const url = new URL(config);
+
+        if (
+            url.protocol !== "https:" ||
+            url.username ||
+            url.password ||
+            url.search ||
+            url.hash ||
+            url.pathname !== "/"
+        ) {
+
+            throw new Error("Ungültige HTTPS-API-Adresse.");
+
+        }
+
+        apiBase = url.origin;
+
+        const result = await requestApi("health");
+
+        if (result.service !== "noxarth-account-v1") {
+
+            throw new Error("Account-API nicht gefunden.");
+
+        }
+
+        ready(true);
+
+    } catch (error) {
+
+        apiBase = null;
+
+        ready(
+            false,
+            "🔴 API-Verbindung fehlgeschlagen: " +
+            error.message
+        );
+
+    }
+
+}
+
+/* PROFIL ANZEIGEN */
+
+function showProfile(profile) {
+
+    accountTabs.hidden = true;
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    profileView.hidden = false;
+
+    const fields = [
+        ["name", "name"],
+        ["username", "username"],
+        ["rank", "rank"],
+        ["level", "level"],
+        ["xp", "xp"],
+        ["since", "registeredAt"]
+    ];
+
+    fields.forEach(([id, key]) => {
+
+        document.querySelector("#profile-" + id)
+            .textContent = profile[key] ?? "–";
+
+    });
+
+    accountMessage.textContent =
+        "Dein persönliches Profil ist geladen.";
+
+}
+
+/* ZUR ANMELDUNG */
+
+function showLogin() {
+
+    sessionToken = null;
+
+    profileView.hidden = true;
+    accountTabs.hidden = false;
+
+    loginForm.reset();
+    registerForm.reset();
+
+    tabMode("login");
+
+}
+
+/* ANMELDEN UND REGISTRIEREN */
+
+[loginForm, registerForm].forEach(form => {
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (!accountReady || sessionToken) return;
+
+        const data = Object.fromEntries(new FormData(form));
+
+        if (
+            form === registerForm &&
+            data.password !== data.confirm
+        ) {
+
+            accountMessage.textContent =
+                "Die Passwörter stimmen nicht überein.";
+
+            return;
+
+        }
+
+        delete data.confirm;
+
+        const button = form.querySelector("button");
+
+        button.disabled = true;
+
+        accountMessage.textContent = "Bitte warten...";
+
+        try {
+
+            const result = await requestApi(
+                form === loginForm ? "login" : "register",
+                "POST",
+                data
+            );
+
+            if (typeof result.token !== "string") {
+
+                throw new Error("Ungültige Serverantwort.");
+
+            }
+
+            sessionToken = result.token;
+
+            form.reset();
+
+            const profile = await requestApi("profile");
+
+            showProfile(profile);
+
+        } catch (error) {
+
+            sessionToken = null;
+
+            accountMessage.textContent =
+                error.message || "Verbindung fehlgeschlagen.";
+
+        } finally {
+
+            button.disabled = !accountReady;
+
+        }
+
+    });
+
+});
+
+/* PROFIL AKTUALISIEREN */
+
+document.querySelector("#profile-refresh")
+    .addEventListener("click", async () => {
+
+        try {
+
+            showProfile(await requestApi("profile"));
+
+        } catch {
+
+            showLogin();
+
+            accountMessage.textContent =
+                "Bitte melde dich erneut an.";
+
+        }
+
+    });
+
+/* ABMELDUNG */
+
+document.querySelector("#profile-logout")
+    .addEventListener("click", async () => {
+
+        let confirmed = false;
+
+        try {
+
+            await requestApi("logout", "POST", {});
+
+            confirmed = true;
+
+        } catch {
+
+            confirmed = false;
+
+        } finally {
+
+            showLogin();
+
+            accountMessage.textContent = confirmed
+                ? "Du wurdest erfolgreich abgemeldet."
+                : "Lokal abgemeldet. Serverabmeldung nicht bestätigt.";
+
+        }
+
+    });
+
+/* SYSTEM STARTEN */
+
 connectAccount();
+
 </script>
-</body></html>
+
+</body>
+</html>
